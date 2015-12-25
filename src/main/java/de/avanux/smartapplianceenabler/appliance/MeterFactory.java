@@ -22,8 +22,8 @@ import java.util.List;
 public class MeterFactory {
 
     public Meter getMeter(ApplianceConfiguration configuration) {
-        if(configuration.getS0ElectricityMeters() != null && configuration.getS0ElectricityMeters().size() > 0) {
-            S0ElectricityMeter s0ElectricityMeter = configuration.getS0ElectricityMeters().get(0);
+        if(configuration.getS0ElectricityMeter() != null) {
+            S0ElectricityMeter s0ElectricityMeter = configuration.getS0ElectricityMeter();
             // inject control in required to get appliance state
             List<Switch> switches = configuration.getSwitches();
             if(switches != null && switches.size() > 0) {
