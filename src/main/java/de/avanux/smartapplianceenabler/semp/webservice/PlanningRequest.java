@@ -17,21 +17,22 @@
  */
 package de.avanux.smartapplianceenabler.semp.webservice;
 
+import java.util.List;
+
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class PlanningRequest {
     @XmlElement(name = "Timeframe")
-    private Timeframe timeframe;
+    private List<Timeframe> timeframes;
 
-    public Timeframe getTimeframe() {
-        return timeframe;
+    public List<Timeframe> getTimeframes() {
+        return timeframes;
     }
 
-    public void setTimeframe(Timeframe timeframe) {
-        this.timeframe = timeframe;
+    public void setTimeframes(List<Timeframe> timeframes) {
+        this.timeframes = timeframes;
     }
 }
