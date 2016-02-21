@@ -24,19 +24,19 @@ import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 
-
 @XmlRootElement(name = "Appliances")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class Appliances {
     @XmlElement(name = "Appliance")
-    private List<Appliance> appliance;
+    private List<Appliance> appliances;
+    @XmlElement(name = "Bus")
+    private Bus bus;
 
-    public List<Appliance> getAppliance() {
-        return appliance;
+    public List<Appliance> getAppliances() {
+        return appliances;
     }
 
-    public void setAppliance(List<Appliance> appliances) {
-        this.appliance = appliances;
+    public Bus getBus() {
+        return bus;
     }
-
 }
