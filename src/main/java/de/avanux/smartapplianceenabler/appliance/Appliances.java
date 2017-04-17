@@ -17,20 +17,30 @@
  */
 package de.avanux.smartapplianceenabler.appliance;
 
-import java.util.List;
-
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
+import java.util.List;
 
 @XmlRootElement(name = "Appliances")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class Appliances {
+    @XmlElement(name = "Configuration")
+    private List<Configuration> configurationValues;
     @XmlElement(name = "Appliance")
     private List<Appliance> appliances;
     @XmlElement(name = "Connectivity")
     private Connectivity connectivity;
+
+    public String getConfigurationValue(String param) {
+        for(Configuration configuration : configurationValues) {
+            if(configuration.getParam().equals(param)) {
+                return configuration.getValue();
+            }
+        }
+        return null;
+    }
 
     public List<Appliance> getAppliances() {
         return appliances;
